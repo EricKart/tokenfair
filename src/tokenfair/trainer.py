@@ -28,7 +28,7 @@ def _pairs(word: list[int]) -> Iterable[Pair]:
     return zip(word, word[1:])
 
 
-def _merge(word: list[int], pair: Pair, new_id: int) -> list[int]:
+def merge_pair(word: list[int], pair: Pair, new_id: int) -> list[int]:
     out, i, n = [], 0, len(word)
     a, b = pair
     while i < n:
@@ -80,7 +80,7 @@ def learn_merges(
         touched: set[Pair] = set()
         for idx in where.pop(pair):
             word = words[idx]
-            new_word = _merge(word, pair, new_id)
+            new_word = merge_pair(word, pair, new_id)
             if len(new_word) == len(word):
                 continue  # index entry was stale
             freq = freqs[idx]

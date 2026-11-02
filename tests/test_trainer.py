@@ -2,7 +2,7 @@ import random
 from collections import Counter
 
 from tokenfair.pretokenize import PreTokenizer
-from tokenfair.trainer import _merge, count_chunks, learn_merges
+from tokenfair.trainer import count_chunks, learn_merges, merge_pair
 
 
 def naive_learn_merges(chunk_counts, num_merges, min_frequency=2):
@@ -21,13 +21,13 @@ def naive_learn_merges(chunk_counts, num_merges, min_frequency=2):
         if counts[best] < min_frequency:
             break
         merges.append(best)
-        words = [(_merge(w, best, 256 + i), f) for w, f in words]
+        words = [(merge_pair(w, best, 256 + i), f) for w, f in words]
     return merges
 
 
-def test_merge_non_overlapping():
-    assert _merge([1, 1, 1, 2], (1, 1), 9) == [9, 1, 2]
-    assert _merge([1, 2, 1, 2], (1, 2), 9) == [9, 9]
+def test_merge_pair_non_overlapping():
+    assert merge_pair([1, 1, 1, 2], (1, 1), 9) == [9, 1, 2]
+    assert merge_pair([1, 2, 1, 2], (1, 2), 9) == [9, 9]
 
 
 def test_count_chunks():
