@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tokenfair"
+version = "0.1.0.dev0"
+description = "Byte-level BPE tokenizer that doesn't overcharge non-English languages."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Aryan Tripathi" }]
+requires-python = ">=3.10"
+dependencies = ["regex>=2023.0"]
+keywords = ["tokenizer", "bpe", "nlp", "llm", "indic", "multilingual"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.optional-dependencies]
+bench = ["tiktoken>=0.7"]
+dev = ["pytest>=8", "tiktoken>=0.7"]
+
+[project.scripts]
+tokenfair = "tokenfair.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/EricKart/tokenfair"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tokenfair"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
